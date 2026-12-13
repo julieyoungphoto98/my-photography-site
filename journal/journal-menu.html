@@ -1,0 +1,2449 @@
+<!-- AMONG THE GRAIN | EDITORIAL JOURNAL -->
+
+<style>
+
+.atg-journal {
+  --gold: #B49843;
+  --dark-gold: #977804;
+  --ink: #34312c;
+  --line: rgba(180,152,67,.25);
+
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background: transparent;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+}
+
+.atg-journal,
+.atg-journal * {
+  box-sizing: border-box;
+}
+
+.atg-journal [hidden] {
+  display: none !important;
+}
+
+.atg-journal a {
+  color: inherit;
+  text-decoration: none !important;
+}
+
+/* MAIN HEADER */
+
+.atg-journal-header {
+  text-align: center;
+  padding-bottom: 25px;
+}
+
+.atg-journal-kicker {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--ink) !important;
+}
+
+.atg-journal-header h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px,4.5vw,52px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--gold) !important;
+  margin: 15px 0;
+  overflow-wrap: break-word;
+}
+
+.atg-journal-subtitle {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink) !important;
+  margin: 12px 0;
+}
+
+/* CATEGORY MENU */
+
+.atg-category-menu {
+  text-align: center;
+  margin: 10px auto 35px;
+  padding: 15px 0;
+}
+
+.atg-category-star {
+  color: var(--gold);
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.atg-category-kicker {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--ink) !important;
+}
+
+.atg-category-menu h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(24px,3vw,36px);
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 15px 0 22px;
+  color: var(--gold) !important;
+}
+
+.atg-journal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 26px;
+  margin: 20px 0;
+  padding: 0;
+  border: none;
+}
+
+.atg-journal-filter {
+  appearance: none;
+  position: relative;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink) !important;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: color .3s ease,
+              transform .3s ease;
+}
+
+.atg-journal-filter::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: translateX(-50%);
+  transition: width .35s ease;
+}
+
+.atg-journal-filter:hover,
+.atg-journal-filter[aria-pressed="true"] {
+  color: var(--gold) !important;
+}
+
+.atg-journal-filter:hover {
+  transform: translateY(-2px);
+}
+
+.atg-journal-filter:hover::after,
+.atg-journal-filter[aria-pressed="true"]::after {
+  width: 100%;
+}
+
+/* MAGAZINE LAYOUT */
+
+.atg-journal-content {
+  scroll-margin-top: 45px;
+  min-width: 0;
+}
+
+.atg-journal-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0,1.65fr)
+    minmax(0,1fr);
+  gap: 38px;
+  align-items: start;
+}
+
+/* CLICKABLE ARTICLE CARDS */
+
+.atg-journal-feature,
+.atg-journal-story,
+.atg-journal-result {
+  position: relative;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  text-decoration: none !important;
+  min-width: 0;
+}
+
+.atg-journal-feature *,
+.atg-journal-story *,
+.atg-journal-result * {
+  cursor: pointer;
+}
+
+/* FEATURED ARTICLE */
+
+.atg-journal-feature {
+  display: block;
+}
+
+.atg-journal-feature-image {
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: rgba(180,152,67,.06);
+}
+
+.atg-journal-feature-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .7s ease;
+}
+
+.atg-journal-feature:hover img {
+  transform: scale(1.045);
+}
+
+/* BLACK ARTICLE LABELS */
+
+.atg-journal-label {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink) !important;
+  margin-bottom: 9px;
+}
+
+.atg-journal-feature .atg-journal-label {
+  margin-top: 24px;
+}
+
+/* GOLD ARTICLE HEADINGS */
+
+.atg-journal-feature h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(25px,3vw,37px);
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 10px 0;
+  color: var(--gold) !important;
+  transition: color .3s ease;
+  overflow-wrap: break-word;
+}
+
+.atg-journal-description {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink) !important;
+  margin: 13px 0 20px;
+}
+
+.atg-journal-read {
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: var(--ink) !important;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 5px;
+}
+
+/* SMALLER SIDE ARTICLES */
+
+.atg-journal-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.atg-journal-story {
+  display: grid;
+  grid-template-columns:
+    minmax(0,1fr) 110px;
+  gap: 17px;
+  align-items: center;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.atg-journal-story:first-child {
+  padding-top: 0;
+}
+
+.atg-journal-story:last-child {
+  border-bottom: none;
+}
+
+.atg-journal-story h3 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 6px 0;
+  color: var(--gold) !important;
+  transition: color .25s ease;
+  overflow-wrap: break-word;
+}
+
+.atg-journal-story p {
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ink) !important;
+  margin: 7px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.atg-journal-thumb {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: rgba(180,152,67,.06);
+}
+
+.atg-journal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s ease;
+}
+
+.atg-journal-story:hover img {
+  transform: scale(1.07);
+}
+
+/* INDIVIDUAL CATEGORY RESULTS */
+
+.atg-journal-results-heading {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(25px,4vw,38px);
+  font-weight: 400;
+  color: var(--gold) !important;
+  margin: 10px 0 14px;
+}
+
+.atg-journal-count {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--ink) !important;
+  margin-bottom: 32px;
+}
+
+.atg-journal-results {
+  display: grid;
+  grid-template-columns:
+    repeat(3,minmax(0,1fr));
+  gap: 34px 27px;
+}
+
+.atg-journal-result {
+  display: block;
+  padding-bottom: 18px;
+}
+
+.atg-journal-result-image {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  margin-bottom: 18px;
+  background: rgba(180,152,67,.06);
+}
+
+.atg-journal-result-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.atg-journal-result:hover img {
+  transform: scale(1.045);
+}
+
+.atg-journal-result h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 9px 0 15px;
+  color: var(--gold) !important;
+  transition: color .25s ease;
+  overflow-wrap: break-word;
+}
+
+.atg-journal-feature:hover h3,
+.atg-journal-story:hover h3,
+.atg-journal-result:hover h3 {
+  color: var(--dark-gold) !important;
+}
+
+.atg-journal-result p {
+  font-size: 14px;
+  color: var(--ink) !important;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ALLOW CLICKS ON ENTIRE ARTICLE */
+
+.atg-journal-feature-image,
+.atg-journal-result-image,
+.atg-journal-thumb {
+  pointer-events: none;
+}
+
+/* MISSING PHOTO PLACEHOLDER */
+
+.atg-journal-no-photo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--gold);
+  font-size: 35px;
+  background: rgba(180,152,67,.05);
+}
+
+/* VIEW ALL STORIES BUTTON */
+
+.atg-journal-more {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.atg-journal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: transparent;
+  color: var(--ink) !important;
+  border: 1px solid var(--gold);
+  padding: 14px 26px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .3s ease,
+              color .3s ease,
+              transform .3s ease;
+}
+
+.atg-journal-button:hover {
+  color: var(--ink) !important;
+  background: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* EMPTY CATEGORY MESSAGE */
+
+.atg-journal-empty {
+  grid-column: 1/-1;
+  padding: 25px 15px;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.8;
+}
+
+/* ACCESSIBILITY */
+
+.atg-journal a:focus-visible,
+.atg-journal button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+/* IPAD / TABLET */
+
+@media(max-width:950px) {
+
+  .atg-journal-grid {
+    grid-template-columns:
+      minmax(0,1.25fr)
+      minmax(0,1fr);
+    gap: 25px;
+  }
+
+  .atg-journal-nav {
+    gap: 8px 19px;
+  }
+
+  .atg-journal-story {
+    grid-template-columns:
+      minmax(0,1fr) 78px;
+    gap: 12px;
+  }
+
+  .atg-journal-story h3 {
+    font-size: 17px;
+  }
+
+  .atg-journal-results {
+    grid-template-columns:
+      repeat(2,minmax(0,1fr));
+  }
+
+}
+
+/* IPHONE / MOBILE */
+
+@media(max-width:700px) {
+
+  .atg-journal {
+    max-width: 100%;
+    padding: 30px 12px;
+  }
+
+  .atg-journal-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 30px;
+  }
+
+  .atg-journal-header h2 {
+    font-size: clamp(26px,8vw,34px);
+  }
+
+  .atg-category-menu {
+    margin-bottom: 25px;
+  }
+
+  .atg-category-menu h3 {
+    font-size: 25px;
+  }
+
+  .atg-journal-nav {
+    gap: 5px 17px;
+  }
+
+  .atg-journal-filter {
+    font-size: 12px;
+    padding: 12px 0;
+  }
+
+  .atg-journal-feature h3 {
+    font-size: 28px;
+  }
+
+  .atg-journal-story {
+    grid-template-columns:
+      minmax(0,1fr) 90px;
+    gap: 12px;
+  }
+
+  .atg-journal-story h3 {
+    font-size: 18px;
+  }
+
+  .atg-journal-results {
+    grid-template-columns: minmax(0,1fr);
+    gap: 30px;
+  }
+
+  .atg-journal-result h3 {
+    font-size: 23px;
+  }
+
+  .atg-journal-button {
+    max-width: 100%;
+    padding: 14px 20px;
+    font-size: 10px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .atg-journal *,
+  .atg-journal *::before,
+  .atg-journal *::after {
+    transition: none !important;
+  }
+
+  .atg-journal img,
+  .atg-journal-filter:hover,
+  .atg-journal-button:hover {
+    transform: none !important;
+  }
+
+}
+
+</style>
+
+<!-- JOURNAL CONTENT -->
+
+<section class="atg-journal"
+         id="atg-auto-journal">
+
+  <!-- MAIN HEADER -->
+
+  <header class="atg-journal-header">
+
+    <div class="atg-journal-kicker">
+      Field Notes &amp; Little Stories
+    </div>
+
+    <h2>The Among the Grain Journal</h2>
+
+    <p class="atg-journal-subtitle">
+      Photography &middot; Film &middot; Everyday Stories
+    </p>
+
+  </header>
+
+  <!-- CATEGORY MENU -->
+
+  <div class="atg-category-menu">
+
+    <div class="atg-category-star"
+         aria-hidden="true">
+      &#10023;
+    </div>
+
+    <div class="atg-category-kicker">
+      Explore by Category
+    </div>
+
+    <h3>Find a little inspiration.</h3>
+
+    <nav class="atg-journal-nav"
+         aria-label="Journal categories"
+         hidden>
+
+      <button type="button"
+              class="atg-journal-filter"
+              data-category="All"
+              aria-pressed="true">
+        All
+      </button>
+
+      <button type="button"
+              class="atg-journal-filter"
+              data-category="Client Sessions"
+              aria-pressed="false">
+        Client Sessions
+      </button>
+
+      <button type="button"
+              class="atg-journal-filter"
+              data-category="Concert Coverage"
+              aria-pressed="false">
+        Concert Coverage
+      </button>
+
+      <button type="button"
+              class="atg-journal-filter"
+              data-category="Film Stock Reviews"
+              aria-pressed="false">
+        Film Stock Reviews
+      </button>
+
+      <button type="button"
+              class="atg-journal-filter"
+              data-category="Notes from Behind the Lens"
+              aria-pressed="false">
+        Notes from Behind the Lens
+      </button>
+
+      <!-- PERSONAL VISUAL DIARIES | Pixieset page URL -->
+      <a class="atg-journal-filter"
+         style="text-decoration:none"
+         href="https://www.amongthegrainphotography.com/personal-galleries/"
+         target="_top">Personal Visual Diaries</a>
+
+      <button type="button"
+              class="atg-journal-filter"
+              data-category="Photo Stories"
+              aria-pressed="false">
+        Photo Stories
+      </button>
+
+      <button type="button"
+              class="atg-journal-filter"
+              data-category="Resources"
+              aria-pressed="false">
+        Resources
+      </button>
+
+      <button type="button"
+              class="atg-journal-filter"
+              data-category="Session Planning"
+              aria-pressed="false">
+        Session Planning
+      </button>
+
+    </nav>
+
+  </div>
+
+  <!-- MAIN ARTICLE AREA -->
+
+  <div class="atg-journal-content"
+       id="atg-journal-content">
+
+    <!-- MAGAZINE VIEW -->
+
+    <div class="atg-journal-grid"
+         id="atg-magazine-content">
+
+      <!-- STATIC FEATURED ARTICLE FALLBACK -->
+
+      <a class="atg-journal-feature"
+         href="https://www.amongthegrainphotography.com/journal/cinestill-800t-review-night-photography-ocean-city/"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <div class="atg-journal-feature-image">
+
+          <img
+            src="https://images-pw.pixieset.com/site/NOen9E/Q44O5PY/cinestill-800t-film-ocean-city-maryland-e24430e3-1000.jpg"
+            alt="CineStill 800T film photography"
+            loading="lazy">
+
+        </div>
+
+        <span class="atg-journal-label">
+          Featured Story &middot; Film Stock Reviews
+        </span>
+
+        <h3>After Dark: Shooting CineStill 800T</h3>
+
+        <p class="atg-journal-description">
+          Glowing lights, rich colors and the
+          nostalgic atmosphere of Ocean City after sunset.
+        </p>
+
+        <span class="atg-journal-read">
+          Read the Story &#8599;
+        </span>
+
+      </a>
+
+    </div>
+
+    <!-- CATEGORY VIEW -->
+
+    <div id="atg-category-view" hidden>
+
+      <h3 class="atg-journal-results-heading"
+          id="atg-category-title">
+      </h3>
+
+      <div class="atg-journal-count"
+           id="atg-category-count">
+      </div>
+
+      <div class="atg-journal-results"
+           id="atg-category-results"
+           aria-live="polite">
+      </div>
+
+    </div>
+
+    <!-- VIEW ALL STORIES -->
+
+    <div class="atg-journal-more"
+         id="atg-journal-more"
+         hidden>
+
+      <button type="button"
+              class="atg-journal-button"
+              id="atg-view-all-posts">
+
+        View All Stories &#8599;
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- JOURNAL FUNCTIONALITY -->
+
+<script>
+
+(function(){
+
+  const root = document.getElementById(
+    "atg-auto-journal"
+  );
+
+  if(!root) return;
+
+  const BASE =
+    "https://www.amongthegrainphotography.com";
+
+  const JOURNAL =
+    BASE + "/journal/";
+
+  const SITEMAP =
+    BASE + "/sitemap.xml";
+
+  const IMG =
+    "https://images-pw.pixieset.com/site/NOen9E/";
+
+  const nav = root.querySelector(
+    ".atg-journal-nav"
+  );
+
+  const magazine = root.querySelector(
+    "#atg-magazine-content"
+  );
+
+  const categoryView = root.querySelector(
+    "#atg-category-view"
+  );
+
+  const categoryTitle = root.querySelector(
+    "#atg-category-title"
+  );
+
+  const categoryCount = root.querySelector(
+    "#atg-category-count"
+  );
+
+  const results = root.querySelector(
+    "#atg-category-results"
+  );
+
+  const content = root.querySelector(
+    "#atg-journal-content"
+  );
+
+  const more = root.querySelector(
+    "#atg-journal-more"
+  );
+
+  const buttons = Array.from(
+    nav.querySelectorAll("button")
+  );
+
+  const categories = buttons
+    .slice(1)
+    .map(button=>button.dataset.category);
+
+  let selectedCategory = "All";
+  let showAllPosts = false;
+  let updateRunning = false;
+
+  /* ====================================
+     COMPLETE SAVED ARTICLE COLLECTION
+     ==================================== */
+
+  const savedPosts = [
+
+    /* FILM STOCK REVIEWS */
+
+    {
+      title:"After Dark: Shooting CineStill 800T",
+      category:"Film Stock Reviews",
+      slug:"cinestill-800t-review-night-photography-ocean-city/",
+      image:IMG+"Q44O5PY/cinestill-800t-film-ocean-city-maryland-e24430e3-1000.jpg",
+      description:"Glowing lights, rich colors and the nostalgic atmosphere of Ocean City after sunset."
+    },
+
+    /* NOTES FROM BEHIND THE LENS */
+
+    {
+      title:"001 — Why I Love What I Do",
+      category:"Notes from Behind the Lens",
+      slug:"001-why-i-love-what-i-do/",
+      image:""
+    },
+
+    /* SESSION PLANNING */
+
+    {
+      title:"Winter Photoshoots in the DMV: Cozy Studio Sessions",
+      category:"Session Planning",
+      slug:"winter-studio-photography-howard-county-md/",
+      image:IMG+"oad70bO/pexels-amar-15399012-2f0c711e-1000.jpg",
+      description:"Beautiful photographs, whatever the weather."
+    },
+
+    /* PHOTO STORIES */
+
+    {
+      title:"A Little Halloween in Boston",
+      category:"Photo Stories",
+      slug:"halloween-in-boston-photo-diary/",
+      image:IMG+"WqK6pLM/DSC_6946-2-c0fc83ad-1500.jpg"
+    },
+
+    /* RESOURCES */
+
+    {
+      title:"10 Open-Source Photography Tools Worth Exploring in 2026",
+      category:"Resources",
+      slug:"open-source-photography-tools/",
+      image:IMG+"L1pd3lz/camera-stock-photo-among-the-grain-40f2bf26-1500.jpg"
+    },
+
+    /* CLIENT SESSIONS */
+
+    {
+      title:"Together by the Shore | Ocean City Couples Photography",
+      category:"Client Sessions",
+      slug:"ocean-city-couples-photography/",
+      image:IMG+"XKKwyVZ/Mayland-couple-photographer-among-the-grain-ocean-city5January012006-1-92c61612-1000.jpg"
+    },
+
+    {
+      title:"Capturing Moments: Maryland Family Photography",
+      category:"Client Sessions",
+      slug:"capturing-moments-family-session-photography-in-maryland/",
+      image:IMG+"EG56o76/baby_family_photographer_maryland_film_web-3427c816-1000.jpg"
+    },
+
+    {
+      title:"Raegen at Acadia National Park",
+      category:"Client Sessions",
+      slug:"raegen-at-acadia-national-park/",
+      image:""
+    },
+
+    {
+      title:"Portraits at Otter Point Cliffs",
+      category:"Client Sessions",
+      slug:"otter-point-acadia-national-park-portraits/",
+      image:IMG+"qQGbeW/otter-point-acadia-national-park-coastal-portrait-maine11-b9a279da-1000.jpg"
+    },
+
+    {
+      title:"A Fall Couples Session at Jesup Path",
+      category:"Client Sessions",
+      slug:"a-fall-couples-session-at-jessup-path/",
+      image:IMG+"3ne46w/madi-lily-fall-couples-jesup-path-acadia-1-69f6449a-1000.JPEG"
+    },
+
+    /* CONCERT COVERAGE */
+
+    {
+      title:"Half Alive at the Fillmore Silver Spring",
+      category:"Concert Coverage",
+      slug:"half-alive-concert-fillmore-silver-spring/",
+      image:IMG+"zqzyer/half-alive-fillmore-silver-spring-disposable-film1-59279940-1000.jpg"
+    },
+
+    {
+      title:"Vans Warped Tour DC 2026",
+      category:"Concert Coverage",
+      slug:"vans-warped-tour-dc-2026-photography/",
+      image:IMG+"6qGYyn/vans-warped-tour-dc-2026-festival-fans-34bb00ca-1000.jpg"
+    },
+
+    /* SESSION PLANNING */
+
+    {
+      title:"Why Consider 35mm Film for Your Photoshoot?",
+      category:"Session Planning",
+      slug:"why-consider-35mm-film-for-your-photoshoot/",
+      image:""
+    },
+
+    {
+      title:"Where to Take Family Photos in Maryland and DC",
+      category:"Session Planning",
+      slug:"where-to-take-family-photos-in-maryland-and-dc/",
+      image:""
+    },
+
+    /* PHOTO STORIES */
+
+    {
+      title:"Bar Harbor Boats on Film",
+      category:"Photo Stories",
+      slug:"bar-harbor-boats-on-film/",
+      image:""
+    },
+
+    {
+      title:"Fall Photos at Lake Kittamaqundi",
+      category:"Photo Stories",
+      slug:"fall-photos-lake-kittamaqundi-columbia-md/",
+      image:IMG+"zqx74p/lake-kittamaqundi-fall-columbia-md--7f37f7f8-1000.jpg"
+    },
+
+    {
+      title:"Baltimore Quad Skating Competition",
+      category:"Photo Stories",
+      slug:"baltimore-quad-skating-competition-2025/",
+      image:IMG+"49Gly1/baltimore-quad-roller-skating-black-and-white-film2_web-93b8f40e-1000.jpg"
+    },
+
+    /* FILM STOCK REVIEWS */
+
+    {
+      title:"Lomography Lady Grey 400 Film Review",
+      category:"Film Stock Reviews",
+      slug:"lomography-lady-grey-400-review/",
+      image:IMG+"1aeyKZ/old-town-alexandria-black-white-film-photography-a5b00450-1000.jpg"
+    },
+
+    {
+      title:"Kodak Ektar 100 Film Review",
+      category:"Film Stock Reviews",
+      slug:"kodak-ektar-100-film-review/",
+      image:IMG+"1aeXQz/img_20260223_0025-positivefebruary-23-2026-1-highMaryland_Wedding_Photographer-39d4dd20-1000.jpg"
+    }
+
+  ].map(function(post,index){
+
+    return Object.assign({
+
+      description:"",
+      image:"",
+      published:"",
+      modified:"",
+      listingOrder:Number.MAX_SAFE_INTEGER,
+      savedOrder:index,
+      coverPriority:0
+
+    },post,{
+
+      url:JOURNAL+post.slug
+
+    });
+
+  });
+
+  let posts = savedPosts.map(
+    post=>({...post})
+  );
+
+  /* ====================================
+     HELPER FUNCTIONS
+     ==================================== */
+
+  function el(tag,cls,text){
+
+    const node = document.createElement(tag);
+
+    if(cls) node.className = cls;
+
+    if(text) node.textContent = text;
+
+    return node;
+
+  }
+
+  function safeURL(value,relative){
+
+    if(!value) return "";
+
+    try{
+
+      const url = new URL(
+        value,
+        relative || BASE
+      );
+
+      return url.protocol==="https:"
+        ? url.href
+        : "";
+
+    }catch(e){
+
+      return "";
+
+    }
+
+  }
+
+  function journalPostURL(value){
+
+    if(!value) return "";
+
+    try{
+
+      const url = new URL(value,BASE);
+
+      if(url.origin!==BASE) return "";
+
+      if(!/^\/journal\/[^/]+\/?$/.test(
+        url.pathname
+      )) return "";
+
+      return BASE+
+        url.pathname.replace(/\/?$/,"/");
+
+    }catch(e){
+
+      return "";
+
+    }
+
+  }
+
+  function titleFromURL(url){
+
+    const slug = url
+      .split("/")
+      .filter(Boolean)
+      .pop();
+
+    try{
+
+      return decodeURIComponent(slug)
+        .replace(/-/g," ")
+        .replace(/\b\w/g,c=>c.toUpperCase());
+
+    }catch(e){
+
+      return slug.replace(/-/g," ");
+
+    }
+
+  }
+
+  function matchCategory(value){
+
+    if(!value) return "";
+
+    const normalized = String(value)
+      .trim()
+      .toLowerCase()
+      .replace(/&amp;/g,"&")
+      .replace(/\s+/g," ");
+
+    return categories.find(function(category){
+
+      return category.toLowerCase()===
+        normalized;
+
+    }) || "";
+
+  }
+
+  function meta(doc,name){
+
+    const node = doc.querySelector(
+
+      'meta[property="'+name+'"],'+
+      'meta[name="'+name+'"]'
+
+    );
+
+    return node
+      ? node.getAttribute("content") || ""
+      : "";
+
+  }
+
+  /* UPDATE COVER WHEN NEW IMAGE IS FOUND */
+
+  function setCover(post,value,priority,relative){
+
+    const url = safeURL(value,relative);
+
+    if(!url) return;
+
+    if(priority >= (post.coverPriority || 0)){
+
+      post.image = url;
+
+      post.coverPriority = priority;
+
+    }
+
+  }
+
+  /* ====================================
+     FETCH CURRENT PUBLISHED WEBSITE
+     ==================================== */
+
+  async function getPage(url){
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(function(){
+
+      controller.abort();
+
+    },8000);
+
+    try{
+
+      const response = await fetch(url,{
+
+        cache:"no-cache",
+        signal:controller.signal,
+        credentials:"omit"
+
+      });
+
+      if(!response.ok){
+
+        throw new Error("Page unavailable");
+
+      }
+
+      return await response.text();
+
+    }finally{
+
+      clearTimeout(timeout);
+
+    }
+
+  }
+
+  /* ====================================
+     CURRENT COVER PHOTOGRAPH
+     ==================================== */
+
+  function getCoverImage(doc,pageURL){
+
+    const candidates = [
+
+      meta(doc,"og:image:secure_url"),
+
+      meta(doc,"og:image"),
+
+      meta(doc,"twitter:image"),
+
+      meta(doc,"twitter:image:src")
+
+    ];
+
+    const structured = doc.querySelectorAll(
+      'script[type="application/ld+json"]'
+    );
+
+    structured.forEach(function(script){
+
+      try{
+
+        const data = JSON.parse(
+          script.textContent
+        );
+
+        const records = Array.isArray(data)
+
+          ? data
+
+          : data["@graph"] || [data];
+
+        records.forEach(function(record){
+
+          if(!record) return;
+
+          const types = Array.isArray(
+            record["@type"]
+          )
+
+            ? record["@type"]
+
+            : [record["@type"]];
+
+          if(!types.some(type=>
+
+            [
+              "Article",
+              "BlogPosting",
+              "NewsArticle"
+            ].includes(type)
+
+          )) return;
+
+          const images = Array.isArray(
+            record.image
+          )
+
+            ? record.image
+
+            : [record.image];
+
+          images.forEach(function(image){
+
+            if(typeof image==="string"){
+
+              candidates.push(image);
+
+            }else if(image){
+
+              candidates.push(
+                image.url || image.contentUrl
+              );
+
+            }
+
+          });
+
+        });
+
+      }catch(e){}
+
+    });
+
+    for(const candidate of candidates){
+
+      const url = safeURL(
+        candidate,pageURL
+      );
+
+      if(url) return url;
+
+    }
+
+    return "";
+
+  }
+
+  /* ====================================
+     CREATE PHOTO ELEMENTS
+     ==================================== */
+
+  function createImage(post,cls){
+
+    const box = el("div",cls);
+
+    function placeholder(){
+
+      box.replaceChildren();
+
+      box.classList.add(
+        "atg-journal-no-photo"
+      );
+
+      box.setAttribute(
+        "aria-hidden","true"
+      );
+
+      box.textContent = "✧";
+
+    }
+
+    if(!post.image){
+
+      placeholder();
+
+      return box;
+
+    }
+
+    const image = el("img");
+
+    image.alt = "";
+
+    image.loading = "lazy";
+
+    image.decoding = "async";
+
+    image.addEventListener(
+
+      "error",
+
+      placeholder,
+
+      {once:true}
+
+    );
+
+    image.src = post.image;
+
+    box.appendChild(image);
+
+    return box;
+
+  }
+
+  /* ====================================
+     FULLY CLICKABLE ARTICLE CARDS
+     ==================================== */
+
+  function createCard(post,type){
+
+    const classes = {
+
+      feature:"atg-journal-feature",
+
+      side:"atg-journal-story",
+
+      grid:"atg-journal-result"
+
+    };
+
+    const article = el(
+      "a",classes[type]
+    );
+
+    /* DIRECT LINK TO INDIVIDUAL BLOG POST */
+
+    article.href =
+      post.url || JOURNAL+post.slug;
+
+    article.target = "_blank";
+
+    article.rel = "noopener noreferrer";
+
+    article.setAttribute(
+
+      "aria-label",
+
+      "Read "+post.title+" (opens in new tab)"
+
+    );
+
+    const text = el("div");
+
+    let label = post.category || "Journal";
+
+    if(type==="feature"){
+
+      label = "Featured Story · "+label;
+
+    }
+
+    text.appendChild(
+
+      el(
+        "span",
+        "atg-journal-label",
+        label
+      )
+
+    );
+
+    text.appendChild(
+
+      el("h3","",post.title)
+
+    );
+
+    if(post.description){
+
+      text.appendChild(
+
+        el(
+
+          "p",
+
+          type==="feature"
+
+            ? "atg-journal-description"
+
+            : "",
+
+          post.description
+
+        )
+
+      );
+
+    }
+
+    if(type==="side"){
+
+      text.appendChild(
+
+        el(
+          "span",
+          "atg-journal-read",
+          "Read the Story ↗"
+        )
+
+      );
+
+      article.appendChild(text);
+
+      article.appendChild(
+
+        createImage(
+          post,
+          "atg-journal-thumb"
+        )
+
+      );
+
+    }else{
+
+      article.appendChild(
+
+        createImage(
+
+          post,
+
+          type==="feature"
+
+            ? "atg-journal-feature-image"
+
+            : "atg-journal-result-image"
+
+        )
+
+      );
+
+      article.appendChild(text);
+
+      article.appendChild(
+
+        el(
+
+          "span",
+
+          "atg-journal-read",
+
+          "Read the Story ↗"
+
+        )
+
+      );
+
+    }
+
+    return article;
+
+  }
+
+  /* ====================================
+     DISPLAY MAGAZINE AND CATEGORIES
+     ==================================== */
+
+  function render(){
+
+    buttons.forEach(function(button){
+
+      button.setAttribute(
+
+        "aria-pressed",
+
+        String(
+
+          button.dataset.category===
+          selectedCategory
+
+        )
+
+      );
+
+    });
+
+    /* DEFAULT MAGAZINE VIEW */
+
+    if(
+      selectedCategory==="All" &&
+      !showAllPosts
+    ){
+
+      magazine.hidden = false;
+
+      categoryView.hidden = true;
+
+      more.hidden = posts.length<=5;
+
+      magazine.replaceChildren();
+
+      if(!posts.length) return;
+
+      magazine.appendChild(
+
+        createCard(posts[0],"feature")
+
+      );
+
+      const side = el(
+        "div","atg-journal-side"
+      );
+
+      posts.slice(1,5).forEach(function(post){
+
+        side.appendChild(
+
+          createCard(post,"side")
+
+        );
+
+      });
+
+      magazine.appendChild(side);
+
+      return;
+
+    }
+
+    /* CATEGORY OR COMPLETE ARTICLE GRID */
+
+    magazine.hidden = true;
+
+    categoryView.hidden = false;
+
+    more.hidden = true;
+
+    const filtered = selectedCategory==="All"
+
+      ? posts
+
+      : posts.filter(function(post){
+
+          return post.category===
+            selectedCategory;
+
+        });
+
+    categoryTitle.textContent =
+
+      selectedCategory==="All"
+
+        ? "All Journal Stories"
+
+        : selectedCategory;
+
+    categoryCount.textContent =
+
+      filtered.length +
+
+      (
+        filtered.length===1
+          ? " Story"
+          : " Stories"
+      );
+
+    results.replaceChildren();
+
+    filtered.forEach(function(post){
+
+      results.appendChild(
+
+        createCard(post,"grid")
+
+      );
+
+    });
+
+    if(!filtered.length){
+
+      results.appendChild(
+
+        el(
+
+          "div",
+
+          "atg-journal-empty",
+
+          "More stories coming soon."
+
+        )
+
+      );
+
+    }
+
+  }
+
+  /* ====================================
+     CLICKABLE CATEGORY NAVIGATION
+     ==================================== */
+
+  function scrollToArticles(){
+
+    const reducedMotion =
+      window.matchMedia(
+
+        "(prefers-reduced-motion: reduce)"
+
+      ).matches;
+
+    content.scrollIntoView({
+
+      behavior:reducedMotion
+
+        ? "auto"
+
+        : "smooth",
+
+      block:"start"
+
+    });
+
+  }
+
+  buttons.forEach(function(button){
+
+    button.addEventListener(
+
+      "click",
+
+      function(){
+
+        selectedCategory =
+          button.dataset.category;
+
+        showAllPosts = false;
+
+        render();
+
+        scrollToArticles();
+
+      }
+
+    );
+
+  });
+
+  root.querySelector(
+    "#atg-view-all-posts"
+  ).addEventListener("click",function(){
+
+    selectedCategory = "All";
+
+    showAllPosts = true;
+
+    render();
+
+    scrollToArticles();
+
+  });
+
+  /* ====================================
+     AUTOMATIC ARTICLE DISCOVERY
+     ==================================== */
+
+  async function updateJournal(){
+
+    if(updateRunning) return;
+
+    updateRunning = true;
+
+    try{
+
+      const found = new Map();
+
+      /* NEVER REMOVE SAVED ARTICLE LINKS
+         IF LIVE RETRIEVAL FAILS */
+
+      posts.forEach(function(post){
+
+        found.set(
+
+          post.url,
+
+          {
+            ...post,
+            coverPriority:0
+          }
+
+        );
+
+      });
+
+      const responses =
+        await Promise.allSettled([
+
+          getPage(SITEMAP),
+
+          getPage(JOURNAL)
+
+        ]);
+
+      let discoverySucceeded = false;
+
+      /* READ CURRENT SITEMAP */
+
+      if(responses[0].status==="fulfilled"){
+
+        const xml = new DOMParser()
+          .parseFromString(
+
+            responses[0].value,
+
+            "application/xml"
+
+          );
+
+        const entries = Array.from(
+
+          xml.getElementsByTagNameNS("*","url")
+
+        );
+
+        entries.forEach(function(entry){
+
+          const children =
+            Array.from(entry.children);
+
+          const location = children.find(
+
+            node=>node.localName==="loc"
+
+          );
+
+          const url = journalPostURL(
+
+            location
+
+              ? location.textContent.trim()
+
+              : ""
+
+          );
+
+          if(!url) return;
+
+          discoverySucceeded = true;
+
+          const old = found.get(url) || {};
+
+          const imageNode =
+
+            entry.getElementsByTagNameNS(
+
+              "*","image"
+
+            )[0];
+
+          const imageLocation = imageNode
+
+            ? Array.from(imageNode.children)
+
+                .find(node=>
+
+                  node.localName==="loc"
+
+                )
+
+            : null;
+
+          const modified = children.find(
+
+            node=>node.localName==="lastmod"
+
+          );
+
+          const post = {
+
+            ...old,
+
+            url:url,
+
+            title:
+              old.title ||
+              titleFromURL(url),
+
+            category:
+              old.category || "",
+
+            description:
+              old.description || "",
+
+            image:
+              old.image || "",
+
+            published:
+              old.published || "",
+
+            modified:modified
+
+              ? modified.textContent.trim()
+
+              : old.modified || ""
+
+          };
+
+          /* REFRESH SITEMAP IMAGE */
+
+          if(imageLocation){
+
+            setCover(
+
+              post,
+
+              imageLocation.textContent.trim(),
+
+              1,
+
+              url
+
+            );
+
+          }
+
+          found.set(url,post);
+
+        });
+
+      }
+
+      /* READ CURRENT JOURNAL LISTING */
+
+      if(responses[1].status==="fulfilled"){
+
+        const doc = new DOMParser()
+          .parseFromString(
+
+            responses[1].value,
+
+            "text/html"
+
+          );
+
+        /* EXCLUDE THIS CUSTOM EMBED
+           FROM THE DISCOVERY PROCESS */
+
+        doc.querySelectorAll(
+          "#atg-auto-journal"
+        ).forEach(node=>node.remove());
+
+        let order = 0;
+
+        const seen = new Set();
+
+        doc.querySelectorAll("a[href]")
+          .forEach(function(link){
+
+            const url = journalPostURL(
+
+              link.getAttribute("href")
+
+            );
+
+            if(!url) return;
+
+            discoverySucceeded = true;
+
+            const post = found.get(url) || {
+
+              url:url,
+
+              title:titleFromURL(url),
+
+              category:"",
+
+              description:"",
+
+              image:"",
+
+              published:"",
+
+              modified:"",
+
+              coverPriority:0
+
+            };
+
+            if(!seen.has(url)){
+
+              post.listingOrder = order++;
+
+              seen.add(url);
+
+            }
+
+            const heading =
+              link.querySelector(
+                "h2,h3,h4,h5"
+              );
+
+            if(heading){
+
+              post.title =
+                heading.textContent.trim();
+
+            }
+
+            /* FIND CURRENT BLOG LISTING COVER */
+
+            const image =
+              link.querySelector("img");
+
+            if(image){
+
+              setCover(
+
+                post,
+
+                image.getAttribute("data-src") ||
+
+                image.getAttribute("data-original") ||
+
+                image.getAttribute("src"),
+
+                3,
+
+                JOURNAL
+
+              );
+
+            }
+
+            found.set(url,post);
+
+          });
+
+      }
+
+      /* ====================================
+         RETRIEVE CURRENT ARTICLE METADATA
+         ==================================== */
+
+      async function enrichPost(post){
+
+        try{
+
+          const html = await getPage(
+            post.url
+          );
+
+          const doc = new DOMParser()
+            .parseFromString(
+
+              html,
+
+              "text/html"
+
+            );
+
+          const heading =
+            doc.querySelector("h1");
+
+          post.title =
+
+            (
+              heading &&
+              heading.textContent.trim()
+            ) ||
+
+            meta(doc,"og:title") ||
+
+            post.title;
+
+          post.description =
+
+            meta(doc,"og:description") ||
+
+            meta(doc,"description") ||
+
+            post.description;
+
+          /* REFRESH CURRENT ARTICLE COVER */
+
+          const currentCover = getCoverImage(
+
+            doc,
+
+            post.url
+
+          );
+
+          setCover(
+
+            post,
+
+            currentCover,
+
+            2,
+
+            post.url
+
+          );
+
+          post.published =
+
+            meta(doc,"article:published_time") ||
+
+            post.published;
+
+          /* RETRIEVE CATEGORY */
+
+          const currentCategory = matchCategory(
+
+            meta(doc,"article:section")
+
+          );
+
+          if(currentCategory){
+
+            post.category = currentCategory;
+
+          }
+
+          if(!currentCategory){
+
+            const links = Array.from(
+
+              doc.querySelectorAll(
+
+                'a[rel="category"],'+
+
+                'a[href*="/category/"],'+
+
+                'a[href*="category="]'
+
+              )
+
+            );
+
+            const matchedCategories = Array.from(
+
+              new Set(
+
+                links.map(function(link){
+
+                  return matchCategory(
+
+                    link.textContent
+
+                  );
+
+                }).filter(Boolean)
+
+              )
+
+            );
+
+            if(matchedCategories.length===1){
+
+              post.category =
+                matchedCategories[0];
+
+            }
+
+          }
+
+          /* STRUCTURED ARTICLE INFORMATION */
+
+          doc.querySelectorAll(
+
+            'script[type="application/ld+json"]'
+
+          ).forEach(function(script){
+
+            try{
+
+              const data = JSON.parse(
+
+                script.textContent
+
+              );
+
+              const records =
+                Array.isArray(data)
+
+                  ? data
+
+                  : data["@graph"] || [data];
+
+              records.forEach(function(record){
+
+                if(!record) return;
+
+                const types = Array.isArray(
+
+                  record["@type"]
+
+                )
+
+                  ? record["@type"]
+
+                  : [record["@type"]];
+
+                if(!types.some(type=>
+
+                  [
+                    "Article",
+                    "BlogPosting",
+                    "NewsArticle"
+                  ].includes(type)
+
+                )) return;
+
+                if(record.headline){
+
+                  post.title =
+                    record.headline;
+
+                }
+
+                if(record.datePublished){
+
+                  post.published =
+                    record.datePublished;
+
+                }
+
+                if(record.articleSection){
+
+                  const sections = Array.isArray(
+
+                    record.articleSection
+
+                  )
+
+                    ? record.articleSection
+
+                    : [record.articleSection];
+
+                  const category = sections
+
+                    .map(matchCategory)
+
+                    .find(Boolean);
+
+                  if(category){
+
+                    post.category = category;
+
+                  }
+
+                }
+
+              });
+
+            }catch(e){}
+
+          });
+
+          return true;
+
+        }catch(e){
+
+          return false;
+
+        }
+
+      }
+
+      /* ====================================
+         PRESERVE EXISTING CATEGORY ASSIGNMENTS
+         ==================================== */
+
+      const savedByURL = new Map(
+
+        savedPosts.map(
+          post=>[post.url,post]
+        )
+
+      );
+
+      const discovered = Array.from(
+        found.values()
+      );
+
+      /* FETCH ARTICLES IN SMALL BATCHES */
+
+      let successfulPages = 0;
+
+      for(
+
+        let i=0;
+
+        i<discovered.length;
+
+        i+=5
+
+      ){
+
+        const batch = await Promise.all(
+
+          discovered
+
+            .slice(i,i+5)
+
+            .map(enrichPost)
+
+        );
+
+        successfulPages +=
+          batch.filter(Boolean).length;
+
+      }
+
+      discovered.forEach(function(post){
+
+        const saved =
+          savedByURL.get(post.url);
+
+        if(saved){
+
+          post.category =
+            post.category || saved.category;
+
+          post.image =
+            post.image || saved.image;
+
+          post.title =
+            post.title || saved.title;
+
+          post.description =
+            post.description || saved.description;
+
+        }
+
+      });
+
+      /* KEEP SAVED CONTENT IF ALL REQUESTS FAIL */
+
+      if(!discoverySucceeded && !successfulPages){
+
+        return;
+
+      }
+
+      /* ====================================
+         SORT ARTICLES
+         ==================================== */
+
+      discovered.sort(function(a,b){
+
+        const dateA = Date.parse(
+          a.published
+        );
+
+        const dateB = Date.parse(
+          b.published
+        );
+
+        if(
+          Number.isFinite(dateA) &&
+          Number.isFinite(dateB) &&
+          dateA!==dateB
+        ){
+
+          return dateB-dateA;
+
+        }
+
+        const orderA = Number.isFinite(
+
+          a.listingOrder
+
+        )
+
+          ? a.listingOrder
+
+          : Number.MAX_SAFE_INTEGER;
+
+        const orderB = Number.isFinite(
+
+          b.listingOrder
+
+        )
+
+          ? b.listingOrder
+
+          : Number.MAX_SAFE_INTEGER;
+
+        if(orderA!==orderB){
+
+          return orderA-orderB;
+
+        }
+
+        const modifiedDifference =
+
+          (Date.parse(b.modified) || 0) -
+
+          (Date.parse(a.modified) || 0);
+
+        if(modifiedDifference){
+
+          return modifiedDifference;
+
+        }
+
+        return (
+
+          a.savedOrder ??
+          Number.MAX_SAFE_INTEGER
+
+        ) - (
+
+          b.savedOrder ??
+          Number.MAX_SAFE_INTEGER
+
+        );
+
+      });
+
+      posts = discovered;
+
+      render();
+
+    }catch(error){
+
+      /* KEEP EXISTING ARTICLES VISIBLE
+         WITHOUT SHOWING ERROR MESSAGES */
+
+      console.info(
+
+        "Journal live update unavailable."
+
+      );
+
+    }finally{
+
+      updateRunning = false;
+
+    }
+
+  }
+
+  /* ====================================
+     INITIALIZE JOURNAL
+     ==================================== */
+
+  nav.hidden = false;
+
+  /* DISPLAY ALL SAVED ARTICLES IMMEDIATELY */
+
+  render();
+
+  /* CHECK FOR NEW POSTS AND COVER PHOTOS */
+
+  updateJournal();
+
+  /* RECHECK EVERY TEN MINUTES WHILE OPEN */
+
+  setInterval(function(){
+
+    if(!document.hidden){
+
+      updateJournal();
+
+    }
+
+  },600000);
+
+})();
+
+</script> <style>
+
+/* REMOVE MAIN JOURNAL HEADER */
+
+#atg-auto-journal .atg-journal-header {
+  display: none !important;
+}
+
+/* REMOVE EXTRA TOP SPACING */
+
+#atg-auto-journal {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+#atg-auto-journal .atg-category-menu {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+</style>
