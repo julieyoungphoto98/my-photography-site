@@ -1,0 +1,126 @@
+<style>
+.atg-diaries{background:#faf7ee;color:#38332d;padding:clamp(36px,6vw,84px) 5%;text-align:center;font:17px/1.55 Georgia,serif}
+.atg-diaries *{box-sizing:border-box}
+.atg-diaries :is(small,span,summary){display:block;font:600 11px/1.65 Manrope,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#745821}
+.atg-diaries :is(h1,h2){margin:12px 0;color:#795c23;font:400 clamp(36px,5vw,64px)/1.1 Georgia,serif;letter-spacing:normal;text-transform:none;text-wrap:balance}
+.atg-diaries h2{font-size:clamp(24px,2.4vw,34px);margin:8px 0 14px}
+.atg-diaries p{font:italic 17px/1.55 Georgia,serif;margin:14px auto 0}
+.atg-diaries .atg-shelf{max-width:1200px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 3%;margin:36px auto 0;padding-top:30px;border-top:1px solid #b4984377}
+.atg-diaries a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit}
+.atg-diaries img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;margin-bottom:20px}
+.atg-diaries a span{margin-top:auto;border-bottom:1px solid #b49843;padding-bottom:3px}
+.atg-diaries summary{cursor:pointer;width:fit-content;max-width:100%;margin:40px auto 0;padding:13px 22px;border:1px solid #b49843;border-radius:40px}
+.atg-diaries summary::-webkit-details-marker{display:none}
+.atg-diaries details[open] .atg-more,.atg-diaries details:not([open]) .atg-less{display:none}
+.atg-diaries a:hover span{border-color:#433317;color:#433317}
+.atg-diaries summary:hover{background:#f1e9d4}
+.atg-diaries :focus-visible{outline:2px solid #745821;outline-offset:5px}
+@media(max-width:760px){.atg-diaries .atg-shelf{grid-template-columns:1fr;max-width:490px}.atg-diaries img{aspect-ratio:auto}}
+</style>
+<section class="atg-diaries" aria-labelledby="atg-diary-title">
+  <small>Personal work · Among the Grain</small>
+  <h1 id="atg-diary-title">Personal <em>Visual Diaries</em></h1>
+  <p>Photos I take for myself, on road trips and close to home.</p>
+  <div class="atg-shelf" id="atg-gallery-list">
+
+    <a href="https://www.amongthegrainphotography.com/journal/halloween-in-boston-photo-diary/" target="_top">
+      <img loading="lazy" src="https://images-pw.pixieset.com/site/NOen9E/WqK6pLM/DSC_6946-2-c0fc83ad-1500.jpg" alt="">
+      <small>Film &amp; digital</small>
+      <h2>A Little Halloween in Boston</h2>
+      <span>View gallery ↗</span>
+    </a>
+    <a href="https://www.amongthegrainphotography.com/journal/bar-harbor-boats-on-film/" target="_top">
+      <img loading="lazy" src="https://images-pw.pixieset.com/site/NOen9E/vnWkGXk/bar-harbor-waterfront-photography-film4-3808f8ef-1500.jpg" alt="">
+      <small>Maine · Film</small>
+      <h2>Bar Harbor Boats</h2>
+      <span>View gallery ↗</span>
+    </a>
+    <a href="https://www.amongthegrainphotography.com/journal/maine-to-canada-on-film-a-lighthouse-photo-story/" target="_top">
+      <img loading="lazy" src="https://images-pw.pixieset.com/site/NOen9E/KOywXj/acadia-national-park-frenchman-bay-maine-35mm-film-photography-634a8cf1-1500.jpg" alt="">
+      <small>35mm film</small>
+      <h2>From Maine to Canada</h2>
+      <span>View gallery ↗</span>
+    </a>
+  </div>
+  <p><a href="https://www.amongthegrainphotography.com/journal/" target="_top">← Back to the Journal</a></p>
+</section>
+<script>
+(function(){
+  const grid = document.getElementById('atg-gallery-list');
+  if (!grid) return;
+  // Publish individual pages with slugs such as gallery-winter-in-portland.
+  function galleryURL(value) {
+    try {
+      const url = new URL(value,location.origin);
+      if (url.origin !== location.origin ||
+          !/^\/(journal\/)?gallery-[a-z0-9_-]+\/?$/i.test(url.pathname)) return '';
+      return url.origin + url.pathname.replace(/\/?$/, '/');
+    } catch { return ''; }
+  }
+  async function read(url,type){
+    const response = await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(12000)});
+    if(!response.ok) throw Error('Unavailable');
+    return new DOMParser().parseFromString(await response.text(),type);
+  }
+  async function discover(url,depth=0){
+    const xml = await read(url,'application/xml');
+    const nodes = name => Array.from(xml.getElementsByTagNameNS('*',name));
+    const field = (node,key) => Array.from(node.children).find(x=>x.localName===key)?.textContent.trim() || '';
+    const entries = nodes('url').map(node=>({
+      url:galleryURL(field(node,'loc')),date:Date.parse(field(node,'lastmod'))||0
+    })).filter(item=>item.url);
+    if(!depth){
+      for(const node of nodes('sitemap')){
+        const child = new URL(field(node,'loc'),location.origin);
+        if(child.origin===location.origin) entries.push(...await discover(child.href,1).catch(()=>[]));
+      }
+    }
+    return entries;
+  }
+  async function card(url){
+    const doc = await read(url,'text/html');
+    const meta = key => doc.querySelector('meta[property="'+key+'"]')?.content;
+    const title = doc.querySelector('h1')?.textContent.trim() || meta('og:title') ||
+      url.split('/').at(-2).slice(8).replaceAll('-',' ');
+    const link = document.createElement('a');
+    link.href=url;
+    link.target='_top';
+    const src = meta('og:image') || doc.querySelector('main img, .body-section img')?.getAttribute('src');
+    if(src){
+      const photo = new URL(src,url);
+      if(photo.protocol==='https:'){
+        const img=document.createElement('img');
+        img.alt=''; img.loading='lazy'; img.src=photo.href;
+        img.onerror=()=>img.remove();
+        link.append(img);
+      }
+    }
+    for(const [tag,label] of [['small','Personal work'],['h2',title],['span','View gallery ↗']]){
+      const el=document.createElement(tag);
+      el.textContent=label;
+      link.append(el);
+    }
+    return link;
+  }
+  async function refresh(){
+    const entries=await discover('/sitemap.xml');
+    const urls=[...new Set(entries.sort((a,b)=>b.date-a.date).map(item=>item.url))];
+    const existing=new Set(Array.from(grid.querySelectorAll('a'),a=>a.href));
+    const missing=urls.filter(url=>!existing.has(url));
+    const before=grid.firstElementChild;
+    for(let i=0;i<missing.length;i+=4){
+      const batch=await Promise.allSettled(missing.slice(i,i+4).map(card));
+      for(const result of batch) if(result.status==='fulfilled') grid.insertBefore(result.value,before);
+    }
+  }
+  let busy=false;
+  function update(){
+    if(busy || document.hidden) return;
+    busy=true;
+    refresh().catch(()=>console.warn('Gallery sitemap unavailable. Showing saved galleries.')).finally(()=>busy=false);
+  }
+  update();
+  setInterval(update,600000);
+  document.addEventListener('visibilitychange',update);
+})();
+</script>
