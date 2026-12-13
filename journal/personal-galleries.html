@@ -27,23 +27,47 @@
       <img loading="lazy" src="https://images-pw.pixieset.com/site/NOen9E/WqK6pLM/DSC_6946-2-c0fc83ad-1500.jpg" alt="">
       <small>Film &amp; digital</small>
       <h2>A Little Halloween in Boston</h2>
-      <span>View gallery ↗</span>
+      <span>Open book ↗</span>
     </a>
     <a href="https://www.amongthegrainphotography.com/journal/bar-harbor-boats-on-film/" target="_top">
       <img loading="lazy" src="https://images-pw.pixieset.com/site/NOen9E/vnWkGXk/bar-harbor-waterfront-photography-film4-3808f8ef-1500.jpg" alt="">
       <small>Maine · Film</small>
       <h2>Bar Harbor Boats</h2>
-      <span>View gallery ↗</span>
+      <span>Open book ↗</span>
     </a>
     <a href="https://www.amongthegrainphotography.com/journal/maine-to-canada-on-film-a-lighthouse-photo-story/" target="_top">
       <img loading="lazy" src="https://images-pw.pixieset.com/site/NOen9E/KOywXj/acadia-national-park-frenchman-bay-maine-35mm-film-photography-634a8cf1-1500.jpg" alt="">
       <small>35mm film</small>
       <h2>From Maine to Canada</h2>
-      <span>View gallery ↗</span>
+      <span>Open book ↗</span>
     </a>
   </div>
   <p><a href="https://www.amongthegrainphotography.com/journal/" target="_top">← Back to the Journal</a></p>
 </section>
+<style>
+html:has(#atg-book[open]){overflow:hidden}
+#atg-book{position:fixed;inset:0;margin:auto;width:min(96vw,1320px);height:92dvh;max-width:96vw;max-height:94dvh;padding:0;border:0;background:#eee7d9;color:#493c28;font:16px Georgia,serif;box-shadow:0 20px 80px #20180566}
+#atg-book[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#atg-book::backdrop{background:#191711db}
+#atg-book>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 3%}
+#atg-book strong{font:italic clamp(17px,2vw,28px) Georgia,serif}
+#atg-book :is(button,a){font:14px Georgia,serif;color:inherit;cursor:pointer}
+#atg-book button{background:transparent;border:1px solid #a38954;min-height:44px;min-width:44px;border-radius:32px;padding:6px 14px}
+#atg-book button:disabled{opacity:.38;cursor:default}
+#atg-book [hidden]{display:none!important}
+#atg-book .ab-stage{margin:0 3%;padding:0;gap:0;perspective:1800px;box-shadow:0 5px 12px #46321435;background:#fffdf6;touch-action:pan-y pinch-zoom;justify-content:center;text-align:center}
+#atg-book .ab-page{position:relative;display:grid;place-items:center;width:50%;height:100%;box-sizing:border-box;background:linear-gradient(90deg,#dcd3c1,#fffdf6 6%);padding:3%;transform-origin:left;backface-visibility:hidden}
+#atg-book .ab-page:first-child{background:linear-gradient(270deg,#dbd1be,#fffdf6 6%);transform-origin:right}
+#atg-book .ab-page img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;pointer-events:none}
+#atg-book iframe{width:100%;height:100%;border:none}
+#atg-book output{font:13px Georgia,serif}
+@media(max-width:740px){#atg-book .ab-page{width:100%}#atg-book>div{flex-wrap:wrap}#atg-book strong{max-width:75%}#atg-book button{padding:5px 10px}}
+</style>
+<dialog id="atg-book" aria-labelledby="ab-title">
+<div><strong id="ab-title"></strong><button type="button" autofocus aria-label="Close book">✕</button></div>
+<div class="ab-stage"></div>
+<div><button type="button" aria-label="Previous page">←</button><output aria-live="polite"></output><button type="button" aria-label="Next page">→</button><a target="_blank" rel="noopener">Original gallery ↗</a></div>
+</dialog>
 <script>
 (function(){
   const grid = document.getElementById('atg-gallery-list');
@@ -95,13 +119,102 @@
         link.append(img);
       }
     }
-    for(const [tag,label] of [['small','Personal work'],['h2',title],['span','View gallery ↗']]){
+    for(const [tag,label] of [['small','Personal work'],['h2',title],['span','Open book ↗']]){
       const el=document.createElement(tag);
       el.textContent=label;
       link.append(el);
     }
     return link;
   }
+  const book=document.getElementById('atg-book');
+  const stage=book.querySelector('.ab-stage'), counter=book.querySelector('output');
+  const [close,prev,next]=book.querySelectorAll('button');
+  const mobile=matchMedia('(max-width:740px)');
+  const step=()=>mobile.matches?1:2;
+  let photos=[],pos=0,request=0,start=null;
+  function draw(direction=0){
+    const end=Math.min(pos+step(),photos.length);
+    stage.replaceChildren();
+    for(let i=pos;i<pos+step();i++){
+      const page=document.createElement('div');
+      page.className='ab-page';
+      if(photos[i]){
+        const img=new Image();
+        img.alt=photos[i].alt || 'Photograph '+(i+1);
+        img.onerror=()=>page.textContent='Photo unavailable. Try the original gallery.';
+        img.src=photos[i].src;
+        page.append(img);
+      }else page.textContent='✧';
+      stage.append(page);
+    }
+    counter.textContent=(end===pos+1?end:(pos+1)+'–'+end)+' / '+photos.length;
+    prev.disabled=pos===0;
+    next.disabled=end===photos.length;
+    if(direction && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const leaf=direction>0?stage.lastElementChild:stage.firstElementChild;
+      leaf.animate([{transform:'rotateY('+(direction*89)+'deg)',filter:'brightness(.78)'},{transform:'rotateY(0)',filter:'brightness(1)'}],{duration:520,easing:'ease-out'});
+    }
+  }
+  function turn(d){
+    if(!photos.length || pos+d*step()<0 || pos+d*step()>=photos.length)return;
+    pos+=d*step();draw(d);
+  }
+  close.onclick=()=>book.close();
+  book.onclose=()=>{request++;photos=[];stage.replaceChildren();start=null};
+  prev.onclick=()=>turn(-1);
+  next.onclick=()=>turn(1);
+  book.onkeydown=e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
+  };
+  mobile.addEventListener('change',()=>{if(photos.length){pos-=pos%step();draw()}});
+  stage.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+  stage.ontouchend=e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY))turn(dx<0?1:-1);
+    start=null;
+  };
+  grid.addEventListener('click',async e=>{
+    const a=e.target.closest('a');
+    if(!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !book.showModal)return;
+    e.preventDefault();
+    const id=++request,title=a.querySelector('h2').textContent;
+    book.querySelector('strong').textContent=title;
+    book.querySelector('a').href=a.href;
+    prev.hidden=next.hidden=true;
+    counter.textContent='';
+    stage.textContent='Opening the book…';
+    book.showModal();
+    try{
+      const url=new URL(a.href);
+      if(url.hostname.replace(/^www\./,'')===location.hostname.replace(/^www\./,''))url.host=location.host;
+      const doc=await read(url.href,'text/html');
+      if(id!==request || !book.open)return;
+      const embed=doc.querySelector('iframe[src="https://inquisitive-buttercream-c24c77.netlify.app/"]');
+      if(embed){
+        const frame=document.createElement('iframe');
+        frame.title=title;frame.src=embed.src;
+        stage.replaceChildren(frame);
+        counter.textContent='Use the controls inside the book';
+        return;
+      }
+      const seen=new Set();
+      const marked=doc.querySelectorAll('[data-atg-book] img');
+      for(const img of marked.length?marked:doc.images){
+        if(img.closest('header,footer,nav,.fb-block-listing__image-wrapper,.fb-block-flex-post-header__photo,.atg-next-cards,.atg-shelf,[data-atg-ignore]') || img.matches('[data-placeholder],.site-logo--img'))continue;
+        const raw=img.getAttribute('data-src')||img.getAttribute('src');
+        if(!raw)continue;
+        let src;
+        try{src=new URL(raw,url).href}catch{continue}
+        if(!src.startsWith('https://') || /assets-pw\.pixieset\.com|pixieset\.com\/profile\//.test(src) || seen.has(src))continue;
+        seen.add(src);photos.push({src,alt:img.alt});
+      }
+      if(!photos.length)throw Error();
+      pos=0;prev.hidden=next.hidden=false;draw(1);
+    }catch{
+      if(id===request)stage.textContent='These photos could not be loaded here. Open the original gallery below.';
+    }
+  });
   async function refresh(){
     const entries=await discover('/sitemap.xml');
     const urls=[...new Set(entries.sort((a,b)=>b.date-a.date).map(item=>item.url))];
